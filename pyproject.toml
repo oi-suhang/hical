@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hical"
+version = "0.1.0"
+description = "Personal calibration of markerless motion-capture joint angles from a few paired trials (code for the HiCal paper)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Hang Su"}]
+requires-python = ">=3.8"
+# OpenSim is not a pip dependency: the code imports the Python bindings of an OpenSim 4.5 installation (see README).
+dependencies = [
+    "numpy>=1.24,<2",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "scikit-learn>=1.3",
+    "torch>=2.0",
+    "h5py>=3.8",
+    "pyyaml>=6.0",
+    "psutil>=5.9",
+    "opencv-python>=4.8",
+    "imageio-ffmpeg>=0.4",
+]
+
+[project.optional-dependencies]
+detect = ["rtmlib>=0.0.15", "onnxruntime-gpu>=1.16"]   # SUMediPose 2-D keypoints and video overlays
+synthpose = ["transformers>=4.49"]                      # SynthPose marker source (separate environment)
+render = ["pyvista>=0.43"]                              # bone-mesh renders (separate environment)
+
+[tool.setuptools.packages.find]
+include = ["hical*"]

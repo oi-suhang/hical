@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below (details will be updated on publication)."
+title: "HiCal: personal calibration of markerless joint angles from a few paired trials"
+authors:
+  - family-names: Su
+    given-names: Hang
+    affiliation: "School of Physics, Northeast Normal University"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Personal calibration from a few paired trials reduces the joint-angle error of a fixed markerless motion-capture pipeline"
+  authors:
+    - family-names: Su
+      given-names: Hang
+  year: 2026

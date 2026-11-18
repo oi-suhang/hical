@@ -1,0 +1,24 @@
+# local configuration (copy configs/paths.example.json to configs/paths.json)
+configs/paths.json
+
+# results, datasets and external tools (never committed)
+outputs/
+data/
+external/
+references/methcomp/v1.30.0/
+references/methcomp/altreg_ref/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

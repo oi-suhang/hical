@@ -1,0 +1,11 @@
+# Original MethComp::AltReg on the simulated data used to sanity-check altreg_py (true conversion m1 <- m0: alpha 2.0, beta 1.2)
+# Folder of this script and of the MethComp sources: set HICAL_METHCOMP or run from references/methcomp.
+root <- Sys.getenv("HICAL_METHCOMP", ".")
+suppressMessages(library(nlme))
+src <- file.path(root, "v1.30.0", "MethComp")
+for (f in list.files(file.path(src, "R"), pattern = "[.][rR]$", full.names = TRUE)) try(sys.source(f, envir = globalenv()), silent = TRUE)
+d <- read.csv(file.path(root, "altreg_ref", "sim_data.csv"))
+ar <- AltReg(Meth(d, print = FALSE), linked = TRUE, maxiter = 50)
+print(ar$Conv["m1", "m0", c("alpha", "beta", "sd.pred")]); print(ar$VarComp)
+ar2 <- AltReg(Meth(d, print = FALSE), linked = TRUE, maxiter = 500)
+print(ar2$Conv["m1", "m0", c("alpha", "beta", "sd.pred")])

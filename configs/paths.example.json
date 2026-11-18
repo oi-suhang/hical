@@ -1,0 +1,13 @@
+{
+  "OUT": "outputs",
+  "OPENCAP": "data/OpenCap/LabValidation_withVideos",
+  "SUMEDI": "data/SUMediPose",
+  "SUMEDI_META": "data/SUMediPose_meta",
+  "OPENCAP_CORE": "external/opencap-core",
+  "OPENSIM": "C:/OpenSim 4.5",
+  "SYNTHPOSE_MODEL": "external/synthpose-vitpose-huge-hf",
+  "METHCOMP": "references/methcomp",
+  "CUDA_DLL_DIR": "",
+  "PY_MAIN": "",
+  "PY_SYNTHPOSE": ""
+}

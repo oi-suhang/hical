@@ -1,0 +1,4 @@
+# Bone-mesh renders only (hical.figures.mesh_render, hical.figures.mesh_error_render). Any recent Python.
+numpy
+matplotlib
+pyvista==0.49.2
