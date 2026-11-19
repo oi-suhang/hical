@@ -1,3 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Hang Su
+# This module follows the methods of the R package MethComp by Bendix Carstensen (MethComp::BA.est and MethComp::DA.reg; MethComp is licensed
+# under GPL (>= 2)), and is therefore distributed under the GNU General Public License, version 2 or (at your option)
+# any later version, unlike the rest of this repository (MIT). It is distributed WITHOUT ANY WARRANTY; see
+# LICENSES/GPL-2.0.txt for the full licence text.
 # Part of the HiCal code release. Research-stage name: methcomp_py.py (see docs/MODULE_MAP.md).
 """Python re-implementation of MethComp (Carstensen) BA.est and DA.reg, for a faithful Carstensen-type comparator.
 BA.est model (Carstensen, Simpson & Gurrin 2008; MethComp::BA.est):

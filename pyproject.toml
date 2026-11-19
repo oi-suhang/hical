@@ -7,7 +7,7 @@ name = "hical"
 version = "0.1.0"
 description = "Personal calibration of markerless motion-capture joint angles from a few paired trials (code for the HiCal paper)"
 readme = "README.md"
-license = {text = "MIT"}
+license = {text = "MIT; hical/comparators/altreg.py and hical/comparators/methcomp.py: GPL-2.0-or-later"}
 authors = [{name = "Hang Su"}]
 requires-python = ">=3.8"
 # OpenSim is not a pip dependency: the code imports the Python bindings of an OpenSim 4.5 installation (see README).

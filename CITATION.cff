@@ -5,7 +5,9 @@ authors:
   - family-names: Su
     given-names: Hang
     affiliation: "School of Physics, Northeast Normal University"
-license: MIT
+license:
+  - MIT
+  - GPL-2.0-or-later
 preferred-citation:
   type: article
   title: "Personal calibration from a few paired trials reduces the joint-angle error of a fixed markerless motion-capture pipeline"

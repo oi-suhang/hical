@@ -185,5 +185,7 @@ analysis was re-run on the stored per-DOF results; see `docs/VERIFICATION.md`.
 
 ## Licence and citation
 
-MIT licence (`LICENSE`). Third-party software, model weights and data are not included; see `NOTICE.md`. If you use this code,
+MIT licence (`LICENSE`), except `hical/comparators/altreg.py` and `hical/comparators/methcomp.py`, which follow the methods of the
+R package MethComp and are released under GPL-2.0-or-later (`LICENSES/GPL-2.0.txt`). Third-party software, model weights and data
+are not included; see `NOTICE.md`. If you use this code,
 please cite the paper (see `CITATION.cff`).

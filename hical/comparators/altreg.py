@@ -1,3 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Hang Su
+# This module follows the methods of the R package MethComp by Bendix Carstensen (MethComp::AltReg (R/AltReg.R, R/VC.est.fixed.R); MethComp is licensed
+# under GPL (>= 2)), and is therefore distributed under the GNU General Public License, version 2 or (at your option)
+# any later version, unlike the rest of this repository (MIT). It is distributed WITHOUT ANY WARRANTY; see
+# LICENSES/GPL-2.0.txt for the full licence text.
 # Part of the HiCal code release. Research-stage name: altreg_py.py (see docs/MODULE_MAP.md).
 """Python port of MethComp::AltReg (Carstensen 2004, Biostatistics 5:399-413; MethComp 1.30.0 R/AltReg.R + R/VC.est.fixed.R).  Model:  y_mir = alpha_m + beta_m * (mu_i + a_ir + c_mi) + e_mir,
   a_ir ~ N(0, omega^2) item x replicate (only if replicates are linked, IxR), c_mi ~ N(0, tau^2) method x item (MxI),
