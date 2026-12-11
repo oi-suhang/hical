@@ -1,7 +1,7 @@
 # HiCal: personal calibration of markerless joint angles from a few paired trials
 
-Code for the paper *Personal calibration from a few paired trials reduces the joint-angle error of a fixed markerless
-motion-capture pipeline* (Hang Su).
+Code for the paper *A personal calibration method using a few paired trials to reduce joint-angle error in markerless
+motion capture* (Hang Su and Tingfeng Wang).
 
 HiCal is a calibration layer placed after a fixed video-based (markerless) motion-capture pipeline. It learns the error that all
 people share from training participants and, from a few calibration trials recorded with both video and optical motion capture,

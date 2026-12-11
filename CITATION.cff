@@ -10,8 +10,12 @@ license:
   - GPL-2.0-or-later
 preferred-citation:
   type: article
-  title: "Personal calibration from a few paired trials reduces the joint-angle error of a fixed markerless motion-capture pipeline"
+  title: "A personal calibration method using a few paired trials to reduce joint-angle error in markerless motion capture"
   authors:
     - family-names: Su
       given-names: Hang
+      affiliation: "School of Physics, Northeast Normal University"
+    - family-names: Wang
+      given-names: Tingfeng
+      affiliation: "School of Physics, Northeast Normal University"
   year: 2026
