@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hical"
 version = "0.1.0"
-description = "Personal calibration of markerless motion-capture joint angles from a few paired trials (code for the HiCal paper)"
+description = "Personal calibration of markerless motion-capture joint angles from a few paired trials (code for the paper by Su and Wang)"
 readme = "README.md"
 license = {text = "MIT; hical/comparators/altreg.py and hical/comparators/methcomp.py: GPL-2.0-or-later"}
 authors = [{name = "Hang Su"}]
@@ -21,6 +21,7 @@ dependencies = [
     "h5py>=3.8",
     "pyyaml>=6.0",
     "psutil>=5.9",
+    "tabulate>=0.9",
     "opencv-python>=4.8",
     "imageio-ffmpeg>=0.4",
 ]

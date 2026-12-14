@@ -1,11 +1,11 @@
 # Part of the HiCal code release. Research-stage name: fig_stages_scirep_20261027.py (see docs/MODULE_MAP.md).
-"""Error after each correction step, in the computation order of HiCal (hical.core.quadratic.QuadG.predict, then stacking), for the revised
-Scientific Reports manuscript. Steps: raw -> population term (g_a + mu_a) -> personal linear slope -> personal quadratic
+"""Error after each correction step, in the computation order of HiCal (hical.core.quadratic.QuadG.predict, then stacking), for an earlier
+draft of the manuscript. Steps: raw -> population term (g_a + mu_a) -> personal linear slope -> personal quadratic
 term -> personal offset (BLUP) -> averaging with the P branch (= HiCal, 'final').
 Sources: outputs/final/stages/<cfg>_cells.csv (intermediate states, same folds and draws as the final run, hical.analyses.stage_gains) and
 outputs/final/<cfg>/cells.csv ('final'; the 'none' scheme: raw, A, final). Aggregation as in the paper: RMSE averaged over 18 DOF and over
 trials, then over activities within a participant, then over participants. Paired step reductions with participant-bootstrap 95% CI (C1.boot).
-Output: docs/paper_scirep_rev20261027/figures/fig3_stages.pdf|png and stages_table.md (numbers for the LaTeX table)."""
+Output: <OUT>/paper/paper_scirep_rev20261027/figures/fig3_stages.pdf|png and stages_table.md (numbers for the LaTeX table)."""
 import hical.paths as _hp  # dataset, tool and output locations (configs/paths.json)
 import sys
 from pathlib import Path

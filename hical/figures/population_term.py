@@ -2,7 +2,7 @@
 """Figure + table for the population term (from hical.analyses.population_selection outputs).
 a/b: selected candidate per activity x DOF (majority over the 10 outer folds; cell text = share of folds), per dataset.
 c/d: per DOF RMSE (mean over participants of trial means, all activities): raw, selected population term, selection oracle, in-sample fit.
-Output: docs/paper_scirep/figures/si/figS4_popterm.pdf|png and printed summary table."""
+Output: <paper figures folder of hical.figures.paper_figures>/si/figS4_popterm.pdf|png (Supplementary Figure S1) and printed summary table."""
 import hical.paths as _hp  # dataset, tool and output locations (configs/paths.json)
 import sys
 from pathlib import Path

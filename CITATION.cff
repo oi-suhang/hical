@@ -5,6 +5,7 @@ authors:
   - family-names: Su
     given-names: Hang
     affiliation: "School of Physics, Northeast Normal University"
+repository-code: "https://github.com/oi-suhang/hical"
 license:
   - MIT
   - GPL-2.0-or-later

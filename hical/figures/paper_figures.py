@@ -1,8 +1,8 @@
 # Part of the HiCal code release. Research-stage name: fig_scirep_20261025.py (see docs/MODULE_MAP.md).
-"""Figures for the Scientific Reports manuscript, restyled from the frozen v4 outputs (same data as hical.figures.result_tables).
+"""Figures of the manuscript (first drawn for an earlier draft), restyled from the frozen v4 outputs (same data as hical.figures.result_tables).
 Journal figure rules: one sans-serif face at one size, lower-case bold panel letters, labels in sentence case with units after a space,
 white background, thinnest line 1 pt, vector PDF (plus 300 dpi PNG preview). Widths: 183 mm double column, 89 mm single column.
-Output: docs/paper_scirep/figures/*.pdf|png.  The example time series reuse hical.figures.examples.series() (cached to npz)."""
+Output: <OUT>/paper/paper_v2_20261104/figures/*.pdf|png (PAPER_SU=full; 10-participant SUMediPose subset: .../paper_scirep/figures).  The example time series reuse hical.figures.examples.series() (cached to npz)."""
 import hical.paths as _hp  # dataset, tool and output locations (configs/paths.json)
 import sys
 from pathlib import Path

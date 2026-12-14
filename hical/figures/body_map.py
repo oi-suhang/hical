@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """CMPB Figure 4 (2026-12-04, replaces the hierarchy forest plot): where on the body the error lies and how much HiCal removes.
 One calibration trial per activity, all activities scored; RMSE of each degree of freedom averaged over activities within a
-participant and then over participants (the numbers of Supplementary Table S10).
+participant and then over participants (the numbers of Supplementary Table S1).
 Per dataset (a OpenCap, b SUMediPose):
   body maps  - front view, raw pipeline and HiCal; each disc is a joint coloured by the mean RMSE of its degrees of freedom
                (lumbar: extension, bending, rotation; pelvis: tilt, list, rotation; hip: flexion, adduction, rotation;
