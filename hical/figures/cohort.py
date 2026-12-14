@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
 ROOT = Path(f"{_hp.OUT}/exp_20261107"); OUT = ROOT / "visual"
-COL = {"raw": "#D1661F", "final": "#1F6FB4"}; LAB = {"raw": "Raw pipeline", "final": "HiCal"}
+COL = {"raw": "#D1661F", "final": "#1F6FB4"}; LAB = {"raw": "Raw pipeline", "final": "Ours"}   # manuscript label of the method
 DS = {"opencap": ("OpenCap", [("dj", "Drop jump"), ("squat", "Squat"), ("sts", "Sit-to-stand"), ("walk", "Walking")]),
       "sumedi": ("SUMediPose", [("sqj", "Squat jump"), ("squat", "Squat"), ("walk", "Walking")])}
 NT = 101

@@ -4,6 +4,9 @@ Each module of the release and the research-stage file it was renamed from. The 
 imports and file locations changed (locations now come from `hical/paths.py`); output folder names inside `<OUT>` were kept, so
 names such as `cx13`, `final` or `exp_20261107` refer to the research stage that first produced them.
 
+Table and figure numbers in the Purpose column refer to an earlier draft of the paper unless they are marked CMPB; the README
+lists which command produces each table and figure of the CMPB manuscript.
+
 ## Preprocessing: from public data to joint angles
 
 | Module | Research-stage file | Purpose |
@@ -60,6 +63,7 @@ names such as `cx13`, `final` or `exp_20261107` refer to the research stage that
 | `hical.comparators.gru_comparators` | `correction/cx21e_learned_v3_20261022.py` | Learned comparators and model averages against HiCal (Supplementary Table S6). |
 | `hical.comparators.gru_ensemble` | `correction/cx16g_ensemble_weights_20261021.py` | Weights of the 50/50 averages of HiCal and GRU models. |
 | `hical.comparators.gru_finetuned` | `correction/cx21e_learned_lite_20261105.py` | Personally fine-tuned GRU only, for the full SUMediPose set. |
+| `hical.comparators.gru_others` | `correction/review_gru_others_20261209.py` | Personally fine-tuned GRU for the 'all other activities' scheme (added December 2026; CMPB Table 2, Supplementary Table S3). |
 | `hical.comparators.methcomp` | `correction/methcomp_py.py` | Python re-implementation of MethComp BA.est and DA.reg (Carstensen-type constant- and proportional-bias models). |
 | `hical.comparators.seq2seq` | `correction/cx22_seq2seq_20261106.py` | Reproduction of BlazePose-Seq2Seq (Hulleck et al. 2024) with the fixed configuration (Table 1). |
 | `hical.comparators.seq2seq_tuned` | `correction/cx22b_seq2seq_tuned_20261107.py` | BlazePose-Seq2Seq with per-fold Bayesian hyperparameter search (Appendix Table A3). |
@@ -70,6 +74,9 @@ names such as `cx13`, `final` or `exp_20261107` refer to the research stage that
 |---|---|---|
 | `hical.analyses.ablation` | `correction/cx20_ablation_20261020.py` | Ablation ladder from the raw pipeline to the full method. |
 | `hical.analyses.by_target` | `correction/tables_by_target_20261025.py` | Results split by whether the target activity was calibrated (Supplementary Tables S8, S9; script). |
+| `hical.analyses.attribution_summary` | `correction/review_analyze_20261209.py` | Numbers from the December 2026 analyses: extra Table 2 rows, share of the reduction without calibration, GRU cells, interval coverage below 0.80, variance components (CMPB). |
+| `hical.analyses.attribution_tables` | `correction/review_tables_20261209.py` | LaTeX rows of CMPB Supplementary Tables S2 (attribution of the error reduction) and S4 (variance components). |
+| `hical.analyses.offset_components` | `correction/review_exp_20261209.py` | Oracle after the population term, variance components of the personal offsets and trial counts, per held-out participant (added December 2026; CMPB Table 2, Supplementary Table S4). |
 | `hical.analyses.comparison_hical_rs` | `correction/cx14_main_final_20261020.py` | Comparison runner of the linear-slope HiCal version (used by `config_generality`). |
 | `hical.analyses.comparison_table` | `correction/results_comparison_20261105.py` | Main-text Table 1 (HiCal against published correction methods). |
 | `hical.analyses.config_generality` | `correction/cx18_config_generality_20261020.py` | Second pipeline configurations (OpenCap enhancer v0.1, SUMediPose 3 cameras). |
@@ -112,6 +119,7 @@ names such as `cx13`, `final` or `exp_20261107` refer to the research stage that
 | Module | Research-stage file | Purpose |
 |---|---|---|
 | `hical.figures.cohort` | `correction/cx32_fig_cohort_20261108.py` | Cohort figures: error over trial time and trial x DOF comparison (main-text figures). |
+| `hical.figures.body_map` | `correction/fig_bodymap_20261204.py` | CMPB Figure 4: error over the body (body maps and per-DOF dot plots), raw pipeline and ours. |
 | `hical.figures.examples` | `correction/fig_examples_final_20261020.py` | Example time series and overlay of one held-out participant. |
 | `hical.figures.mesh_error_render` | `correction/cx30c_mesh_err_render_20261109.py` | Error-coloured bone-mesh renders (pyvista). |
 | `hical.figures.mesh_pose` | `correction/cx30a_mesh_fk_20261108.py` | Pose of the OpenSim bone meshes at the example frames. |
@@ -142,4 +150,4 @@ names such as `cx13`, `final` or `exp_20261107` refer to the research stage that
 |---|---|
 | `hical.paths` | Dataset, tool and output locations (environment variables, `configs/paths.json`, defaults). |
 | `hical.analyses.reference_ranges` | Share of degrees of freedom within the McGinley et al. (2009) reference ranges (Discussion). |
-| `hical.figures.make_paper` | Draws the data figures of the paper and copies them under the manuscript file names. |
+| `hical.figures.make_paper` | Draws the data figures of the CMPB manuscript (Figures 2-6, Supplementary Figure S1) under the manuscript file names. |

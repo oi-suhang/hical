@@ -108,7 +108,7 @@ def fig_transfer():
 def fig_coverage():
     D = FF.load("intervals"); D = D[D.config.isin(["opencap", "sumedi"]) & (D.level == 0.9)]
     S = D.groupby(["config", "scheme", "method", "sub"])[["cov", "wid"]].mean().reset_index()
-    MS = [("pooled-quantile", -0.24, "#BDBDBD", "Pooled quantile"), ("stratified-quantile", 0.0, "#E08A3C", "Activity × DOF quantile"), ("hical-interval", 0.24, C["final"], "HiCal interval")]
+    MS = [("pooled-quantile", -0.24, "#BDBDBD", "Pooled quantile"), ("stratified-quantile", 0.0, "#E08A3C", "Activity × DOF quantile"), ("hical-interval", 0.24, C["final"], "Ours")]   # manuscript label
     fig, ax = plt.subplots(1, 2, figsize=(W2, 2.5), sharey=True); rng = np.random.default_rng(0)
     for k, (a, cfg) in enumerate(zip(ax, ["opencap", "sumedi"])):
         for i, sc in enumerate(["none", "walk x1", "one-each"]):
@@ -371,7 +371,7 @@ def fig_subjects_raw_hical():
     for cfg in ("opencap", "sumedi"):
         c = pd.read_csv(FF.src(cfg) / "cells.csv"); D.append(c[c.method.isin(["raw", "final"])])
     S = FF.subj(pd.concat(D, ignore_index=True)); ms = ["raw", "final"]; sch = ["none", "walk x1", "walk+squat", "one-each"]
-    cols = {"raw": C["raw"], "final": C["final"]}; labs = {"raw": "Raw", "final": "HiCal"}
+    cols = {"raw": C["raw"], "final": C["final"]}; labs = {"raw": "Raw", "final": "Ours"}   # manuscript label of the method
     fig, ax = plt.subplots(2, 4, figsize=(W2, 3.9), sharey="row"); letters = iter("abcdefgh")
     for r, cfg in enumerate(["opencap", "sumedi"]):
         for k, sc in enumerate(sch):
