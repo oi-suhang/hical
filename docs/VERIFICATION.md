@@ -28,5 +28,7 @@ Changes to code behaviour made for the release (all other changes are imports an
   added only if `CUDA_DLL_DIR` is set.
 * The method is labelled "Ours" in `hical/figures/paper_figures.py` (participant and coverage figures), `hical/figures/cohort.py` and
   `hical/figures/body_map.py`, as in the CMPB manuscript (the research stage replaced the label when drawing the final figures).
+* `hical/preprocessing/sumedipose_download.py`: default parallelism lowered to 2 files x 2 connections (the research run used
+  3 x 12) to keep the load on Harvard Dataverse moderate; the downloaded files are the same.
 * Added: `hical/paths.py`, `hical/analyses/reference_ranges.py` (the McGinley analysis, previously an interactive script) and
   `hical/figures/make_paper.py` (calls existing figure functions and copies the outputs under the manuscript file names).

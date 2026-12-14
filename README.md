@@ -54,6 +54,17 @@ python -m hical.pipelines.reproduce --dry-run    # list the commands without run
 
 The run stops at the first failing module and logs to `<OUT>/reproduce.log`. `docs/MODULE_MAP.md` describes every module.
 
+## Data use and ethics
+
+Only the two public datasets were used, and no new data were collected; neither the data nor images of participants are part of
+this repository. The original collections were approved by ethics committees with participant consent: OpenCap LabValidation by
+the Institutional Review Board of Stanford University (IRB00000351, written informed consent), SUMediPose by the Research Ethics
+Committee: Social, Behavioural and Education Research of Stellenbosch University (project 27121; participants chose whether their
+data were shared openly or on request, and only the openly shared data are used). Obtain the data from the original repositories,
+follow their terms (SUMediPose: CC BY-NC-SA 4.0, so derived results are for non-commercial use), cite them (below), and do not
+attempt to identify participants. `hical.figures.video_overlay` draws skeletons on the OpenCap videos; such frames show
+identifiable people and are not used in the paper, so do not publish them without the dataset owners' permission.
+
 ## Using HiCal on other data
 
 The method is in `hical.core.model` (`Final`), `hical.core.quadratic` (`QuadG`) and `hical.core.evaluation` (`Fold`: pooled
@@ -65,6 +76,19 @@ parameters belong to one fixed pipeline and must be learned again for another pi
 
 The released code was re-run on the research-stage inputs and compared with the stored results behind the paper; see
 `docs/VERIFICATION.md`.
+
+## References
+
+Data: S. D. Uhlrich et al., OpenCap: Human movement dynamics from smartphone videos, PLoS Comput. Biol. 19 (2023) e1011462,
+and OpenCap laboratory validation data, SimTK (https://simtk.org/projects/opencap); C.-M. Schreuder, O. Bergh, L. Steyn and
+R. P. Theart, SUMediPose: A 2D-3D pose estimation dataset, Data Brief 60 (2025) 111579, and SUMediPose [dataset], Harvard
+Dataverse, doi:10.7910/DVN/GRRROM.
+
+Software and methods used by the code: S. L. Delp et al., OpenSim, IEEE Trans. Biomed. Eng. 54 (2007) 1940-1950, and A. Seth
+et al., PLoS Comput. Biol. 14 (2018) e1006223; T. Jiang et al., RTMPose, arXiv:2303.07399 (2023), via rtmlib; B. Carstensen,
+Comparing and predicting between several methods of measurement, Biostatistics 5 (2004) 399-413, and the R package MethComp;
+A. A. Hulleck et al., BlazePose-Seq2Seq: Leveraging regular RGB cameras for robust gait assessment, IEEE Trans. Neural Syst.
+Rehabil. Eng. 32 (2024) 1715-1724 (comparator re-implemented in `hical.comparators.seq2seq`).
 
 ## Licence and citation
 

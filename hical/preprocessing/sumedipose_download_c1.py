@@ -4,8 +4,8 @@ Selection: C1 zip of every trial whose C2 and C3 zips are published (walk A1, sq
 of the full 2-camera set), i.e. 125 files, about 31 GB.  Files already complete on disk are skipped; all files go to the
 layout read by the detection:
     <SUMEDI>/frames/C1/S<s>/C1S<s>A<a>D<r>.zip
-Same downloader as hical.preprocessing.sumedipose_download (parallel byte ranges with curl, resumable, progress line with GB, speed and
-time left).  Usage:  python -m hical.preprocessing.sumedipose_download_c1 [--dry | --verify] [--files=3] [--seg=12] [--every=10]"""
+Same downloader as hical.preprocessing.sumedipose_download (byte ranges with curl, same moderate defaults, resumable, progress line with GB, speed and
+time left).  Usage:  python -m hical.preprocessing.sumedipose_download_c1 [--dry | --verify] [--files=2] [--seg=2] [--every=10]"""
 import hical.paths as _hp  # dataset, tool and output locations (configs/paths.json)
 import re
 import sys

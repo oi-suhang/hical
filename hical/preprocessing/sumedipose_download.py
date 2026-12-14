@@ -4,12 +4,13 @@ configuration of all our results) x walk A1, squat A3, squat jump A8 x ALL repet
 Files already on disk with the right size are skipped (the 10 subjects downloaded earlier stay as they are), so this fetches
 about 54 GB.  Layout (same as the existing download, read directly by the pipeline):
     <SUMEDI>/frames/C<c>/S<s>/C<c>S<s>A<a>D<r>.zip      <SUMEDI>/WCS/S<s>.zip
-Each file is fetched as several byte ranges in parallel with curl (Dataverse throttles per connection), joined and size-checked.
+Each file is fetched with curl in byte ranges (two connections per file and two files at a time by default), joined and
+size-checked. Please keep the load on the public repository moderate and follow the Harvard Dataverse terms of use.
 Resumable: stop at any time (Ctrl+C) and run again; finished parts are kept in <file>.parts/ until the file is complete.
 Usage:  python -m hical.preprocessing.sumedipose_download            download
         python -m hical.preprocessing.sumedipose_download --dry      only list what would be downloaded
         python -m hical.preprocessing.sumedipose_download --verify   check every selected file on disk
-Options: --files=3 (files in parallel), --seg=12 (connections per file), --every=10 (seconds between progress lines: GB done, speed, time left).  Needs only the Python standard library and curl."""
+Options: --files=2 (files in parallel), --seg=2 (connections per file), --every=10 (seconds between progress lines: GB done, speed, time left).  Needs only the Python standard library and curl."""
 import hical.paths as _hp  # dataset, tool and output locations (configs/paths.json)
 import json
 import re
@@ -25,7 +26,7 @@ OUT = Path(f"{_hp.SUMEDI}"); CAMS = (2, 3); ACTS = (1, 3, 8)
 DOI = "doi:10.7910/DVN/GRRROM"; API = "https://dataverse.harvard.edu/api"
 META = OUT / "dataverse_files_20261103.json"
 arg = lambda k, d: next((a.split("=", 1)[1] for a in sys.argv if a.startswith(f"--{k}=")), d)
-SEG, PAR, PROG = int(arg("seg", 12)), int(arg("files", 3)), int(arg("every", 10))
+SEG, PAR, PROG = int(arg("seg", 2)), int(arg("files", 2)), int(arg("every", 10))   # the research run used --seg=12 --files=3
 lock = threading.Lock(); state = {"done": 0, "ok": 0, "fail": []}
 
 
