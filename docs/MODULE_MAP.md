@@ -150,4 +150,5 @@ lists which command produces each table and figure of the CMPB manuscript.
 |---|---|
 | `hical.paths` | Dataset, tool and output locations (environment variables, `configs/paths.json`, defaults). |
 | `hical.analyses.reference_ranges` | Share of degrees of freedom within the McGinley et al. (2009) reference ranges (Discussion). |
+| `hical.pipelines.reproduce` | Runs every step of the paper in order (`python -m hical.pipelines.reproduce [first] [last] [--dry-run]`). |
 | `hical.figures.make_paper` | Draws the data figures of the CMPB manuscript (Figures 2-6, Supplementary Figure S1) under the manuscript file names. |

@@ -36,71 +36,23 @@ selects all 25 SUMediPose participants; `FA_WORKERS` sets the number of parallel
 
 ## Reproducing the paper
 
-Run the steps in order; later steps read earlier outputs.
+One driver runs every step in order (later steps read earlier outputs):
 
 ```bash
-# 1. OpenCap: video keypoints -> marker enhancer -> inverse kinematics
-python -m hical.preprocessing.opencap_video_ik
-python -m hical.preprocessing.opencap_v03_ik
-python -m hical.preprocessing.opencap_v01_ik
-python -m hical.preprocessing.opencap_scaled_models_run
-python -m hical.preprocessing.opencap_v01_released_ik
-
-# 2. SUMediPose: frames -> keypoints (GPU) -> triangulation -> inverse kinematics, then the evaluation steps for all participants
-python -m hical.preprocessing.sumedipose_download
-python -m hical.preprocessing.sumedipose_detect > <OUT>/sumedi/detect_full_20261104.log
-python -m hical.preprocessing.sumedipose_triangulate
-python -m hical.pipelines.sumedipose_full                     # restart from step k with: ... sumedipose_full k
-
-# 3. Main evaluation and comparators
-python -m hical.core.evaluation opencap                       # SUMediPose: run by the step-2 driver
-python -m hical.comparators.carstensen_methcomp opencap
-python -m hical.comparators.constant_offsets opencap
-python -m hical.comparators.carstensen2004_personal opencap
-SUMEDI_SET=full python -m hical.comparators.carstensen2004_personal sumedi
-python -m hical.comparators.seq2seq opencap
-SUMEDI_SET=full python -m hical.comparators.seq2seq sumedi
-python -m hical.comparators.gru_comparators opencap
-SUMEDI_SET=full python -m hical.comparators.gru_finetuned sumedi
-python -m hical.analyses.by_target
-PAPER_SU=full python -m hical.figures.result_tables
-
-# 4. Offsets, attribution and the GRU for uncalibrated targets
-python -m hical.analyses.offset_components opencap
-SUMEDI_SET=full python -m hical.analyses.offset_components sumedi
-python -m hical.comparators.gru_others opencap
-SUMEDI_SET=full python -m hical.comparators.gru_others sumedi
-python -m hical.analyses.attribution_tables
-python -m hical.analyses.attribution_summary
-
-# 5. Second pipeline configurations, segment positions, per-DOF errors and other runs
-python -m hical.core.evaluation opencap_v01
-python -m hical.pipelines.sumedipose_3cam
-python -m hical.positions.opencap_positions all
-python -m hical.analyses.positions_table
-python -m hical.pipelines.extra_experiments cpu               # per-DOF errors, timing, learning curve
-python -m hical.pipelines.extra_experiments gpu               # BlazePose-Seq2Seq with per-fold tuning
-python -m hical.analyses.supplementary_summary
-python -m hical.analyses.reference_ranges                     # McGinley et al. (2009) ranges (Discussion)
-
-# 6. Figures (written to <OUT>/paper/manuscript_figures)
-python -m hical.figures.make_paper
+python -m hical.pipelines.reproduce              # all steps
+python -m hical.pipelines.reproduce 3            # from step 3 on (e.g. after a stop)
+python -m hical.pipelines.reproduce 4 4          # only step 4
+python -m hical.pipelines.reproduce --dry-run    # list the commands without running them
 ```
 
-| Manuscript item | Produced by | Output |
-|---|---|---|
-| Table 2 (comparison with published methods) | `analyses.comparison_table`; extra rows from `analyses.attribution_tables` and `attribution_summary` | `paper/results_20261104/comparison.md`, `review_20261209/` |
-| Table 3 (angle and joint-centre error of the position pipeline) | `analyses.positions_table` | `paper/results_20261104/positions.md` |
-| Figures 2-6, Supplementary Figure S1 | `figures.make_paper` | `paper/manuscript_figures/` |
-| Supplementary Table S1 (per-DOF error) | `pipelines.extra_experiments cpu`, `analyses.supplementary_summary` | `exp_20261107/` |
-| Supplementary Tables S2 and S4 (attribution, variance components) | `analyses.offset_components`, `analyses.attribution_tables` | `review_20261209/tableS3_rows.tex`, `tableS4_rows.tex` |
-| Supplementary Table S3 (calibrated vs uncalibrated targets) | `analyses.by_target`, `comparators.gru_others` | `final/by_target.csv` |
-| Supplementary Section S6 (second configurations, fewer training participants, tuned Seq2Seq) | step 5 | `final/`, `exp_20261107/` |
-| Numbers quoted in the text (calibration-free share, interval coverage, GRU cells) | `analyses.attribution_summary` | `review_20261209/analysis.md` |
+1. OpenCap: video keypoints, marker enhancer and inverse kinematics.
+2. SUMediPose: download, 2-D detection (GPU), triangulation, inverse kinematics and evaluation of all participants.
+3. Main evaluation and the comparison methods.
+4. Personal-offset components, fine-tuned GRU for uncalibrated activities, attribution tables.
+5. Second pipeline configurations, segment positions, per-DOF errors, timing, learning curve and tuned Seq2Seq.
+6. Figures 2-6 and Supplementary Figure S1, written to `<OUT>/paper/manuscript_figures` (Figure 1 is drawn in TikZ).
 
-Figure 1 (study design) is drawn in TikZ. Folder names under `<OUT>` (`final`, `exp_20261107`, `review_20261209`, ...) were kept
-from the research code, because scripts read each other's outputs. `docs/MODULE_MAP.md` lists every module and its research-stage
-file.
+The run stops at the first failing module and logs to `<OUT>/reproduce.log`. `docs/MODULE_MAP.md` describes every module.
 
 ## Using HiCal on other data
 
